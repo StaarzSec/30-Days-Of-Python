@@ -1,0 +1,15 @@
+{% extends 'layout.html' %} {% block content %}
+<div class="container">
+  <h1>{{ name }}</h1>
+  <p>Paste a text below and click <strong>Analyze</strong>.</p>
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+  <form action="{{ url_for('post') }}" method="POST">
+    <textarea rows="20" name="content" autofocus></textarea>
+    <div>
+      <input type="submit" class="btn" value="Analyze" />
+    </div>
+  </form>
+</div>
+{% endblock %}

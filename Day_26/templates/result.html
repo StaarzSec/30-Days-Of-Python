@@ -1,0 +1,27 @@
+{% extends 'layout.html' %} {% block content %}
+<div class="container">
+  <h1>Text Analysis Result</h1>
+  <ul class="stats">
+    <li><span>Characters</span><strong>{{ result.characters }}</strong></li>
+    <li><span>Characters (no spaces)</span><strong>{{ result.characters_no_spaces }}</strong></li>
+    <li><span>Words</span><strong>{{ result.words }}</strong></li>
+    <li><span>Unique words</span><strong>{{ result.unique_words }}</strong></li>
+    <li><span>Sentences</span><strong>{{ result.sentences }}</strong></li>
+    <li><span>Lines</span><strong>{{ result.lines }}</strong></li>
+    <li><span>Average word length</span><strong>{{ result.average_word_length }}</strong></li>
+    <li><span>Longest word</span><strong>{{ result.longest_word }}</strong></li>
+  </ul>
+
+  <h2>Most frequent words</h2>
+  <table>
+    <tr><th>Word</th><th>Count</th></tr>
+    {% for word, count in result.most_frequent_words %}
+    <tr><td>{{ word }}</td><td>{{ count }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h2>Your text</h2>
+  <p class="original">{{ content }}</p>
+  <a class="btn" href="{{ url_for('post') }}">Analyze another text</a>
+</div>
+{% endblock %}
